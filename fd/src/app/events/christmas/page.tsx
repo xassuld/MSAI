@@ -20,7 +20,6 @@ type EventData = {
   activeTier: {
     name: string;
     price: number;
-    remaining: number;
   } | null;
   ticketPrices: {
     earlyBird: number;
@@ -243,15 +242,8 @@ export default async function ChristmasPage() {
                 {event.isSoldOut ? (
                   <p className="mt-3 text-xs font-semibold">
                     {event.gateTicketsRemaining > 0
-                      ? `Online sales are closed. ${event.gateTicketsRemaining} cash-only At-gate ${
-                          event.gateTicketsRemaining === 1 ? "ticket is" : "tickets are"
-                        } available in person.`
+                      ? "Online sales are closed. Cash-only At-gate tickets are available in person."
                       : "Sold out — all 120 admission tickets have been issued."}
-                  </p>
-                ) : activeTicket?.key !== "earlyBird" ? (
-                  <p className="mt-3 text-xs font-semibold">
-                    {event.activeTier?.name ?? "Tickets"} ·{" "}
-                    {event.activeTier?.remaining ?? 0} tickets remaining
                   </p>
                 ) : null}
               </div>
